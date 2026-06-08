@@ -5,7 +5,7 @@ Unified, free geolocation service built with Java 17 + Spring Boot + Clean Archi
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?style=for-the-badge)
 ![Gradle](https://img.shields.io/badge/Gradle-8.x-02303A?style=for-the-badge)
 ![Tests](https://img.shields.io/badge/Tests-JUnit5-blue?style=for-the-badge)
-![CI](https://github.com/MarkADom/GeoLocateAPI/actions/workflows/ci.yml/badge.svg)
+![CI](https://img.shields.io/github/actions/workflow/status/MarkADom/GeoLocateAPI/ci.yml?branch=develop&style=for-the-badge&label=CI)
 
 ---
 
