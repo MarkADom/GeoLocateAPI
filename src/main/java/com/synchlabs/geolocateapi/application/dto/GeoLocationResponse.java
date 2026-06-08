@@ -1,5 +1,6 @@
 package com.synchlabs.geolocateapi.application.dto;
 
+import com.synchlabs.geolocateapi.application.cache.CacheHitContext;
 import com.synchlabs.geolocateapi.domain.model.GeoLocationData;
 import lombok.Builder;
 import lombok.Data;
@@ -34,7 +35,7 @@ public class GeoLocationResponse {
                 .longitude(data.longitude())
                 .timezone(data.timezone())
                 .org(data.org())
-                .cached(false) // future: implement caching
+                .cached(CacheHitContext.isHit())
                 .build();
     }
 }

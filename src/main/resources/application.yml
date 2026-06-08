@@ -20,6 +20,15 @@ logging:
   pattern:
     console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr([%thread]){magenta} %clr(%-5level){%highlight} %clr(%logger{36}){cyan} - %clr(%msg){faint}%n"
 
+cache:
+  geo-ip:
+    ttl: 86400
+  geo-coordinates:
+    ttl: 604800
+  geo-city:
+    ttl: 604800
+  max-size: 500
+
 external:
   providers:
     ip-api:
