@@ -2,6 +2,8 @@ package com.synchlabs.geolocateapi.presentation.controller;
 
 import com.synchlabs.geolocateapi.application.dto.GeoLocationResponse;
 import com.synchlabs.geolocateapi.application.port.in.GeoQueryUseCase;
+import com.synchlabs.geolocateapi.presentation.ratelimit.RateLimit;
+import com.synchlabs.geolocateapi.presentation.ratelimit.RateLimitTier;
 import com.synchlabs.geolocateapi.presentation.validation.ValidIp;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -33,6 +35,7 @@ public class GeoController {
         this.geoUseCase = geoUseCase;
     }
 
+    @RateLimit(tier = RateLimitTier.IP_LOOKUP)
     @GetMapping("/ip/{ip}")
     public ResponseEntity<GeoLocationResponse> getByIp(
             @ValidIp
@@ -42,6 +45,7 @@ public class GeoController {
         return ResponseEntity.ok(result);
     }
 
+    @RateLimit(tier = RateLimitTier.GEO_SEARCH)
     @GetMapping("/city/{city}")
     public ResponseEntity<GeoLocationResponse> getByCity(
             @PathVariable @NotBlank @Size(min = 1, max = 100) String city
@@ -50,6 +54,7 @@ public class GeoController {
         return ResponseEntity.ok(result);
     }
 
+    @RateLimit(tier = RateLimitTier.GEO_SEARCH)
     @GetMapping("/coordinates")
     public ResponseEntity<GeoLocationResponse> getByCoordinates(
             @RequestParam @Min(-90) @Max(90) double lat,

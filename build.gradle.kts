@@ -52,8 +52,10 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 
     // WireMock
-    testImplementation ("org.springframework.boot:spring-boot-starter-test")
     testImplementation ("org.wiremock:wiremock-standalone:3.3.1")
+
+    // Rate Limiting
+    implementation("com.bucket4j:bucket4j-core:8.10.1")
 
 
 }
