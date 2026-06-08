@@ -80,7 +80,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(buildError(
                         HttpStatus.INTERNAL_SERVER_ERROR,
-                        ex.getMessage(),
+                        "An unexpected error occurred. Please try again later.",
                         request)
                 );
     }
