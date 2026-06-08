@@ -31,5 +31,11 @@ external:
     open-meteo:
       search-url: https://geocoding-api.open-meteo.com/v1/search
 
+    ipinfo:
+      url: https://ipinfo.io
+
+    bigdatacloud:
+      reverse-url: https://api.bigdatacloud.net/data/reverse-geocode-client
+
   timeout-ms: 3000
 
